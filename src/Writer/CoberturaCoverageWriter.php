@@ -42,11 +42,10 @@ final class CoberturaCoverageWriter implements CoverageWriter
     {
         try {
             $dom = $this->generateXml($fileCoverages);
+            $xml = $dom->saveXML();
         } catch (DOMException $e) {
             throw new LogicException('Failed to generate cobertura XML: ' . $e->getMessage(), 0, $e);
         }
-
-        $xml = $dom->saveXML();
 
         if ($xml === false) {
             throw new LogicException('Failed to generate cobertura XML');
@@ -179,6 +178,8 @@ final class CoberturaCoverageWriter implements CoverageWriter
 
     /**
      * @param array<FileCoverage> $fileCoverages
+     *
+     * @throws DOMException
      */
     private function addPackages(
         DOMDocument $dom,
@@ -208,6 +209,9 @@ final class CoberturaCoverageWriter implements CoverageWriter
         }
     }
 
+    /**
+     * @throws DOMException
+     */
     private function createPackageElement(
         DOMDocument $dom,
         float $lineRate,
@@ -223,6 +227,9 @@ final class CoberturaCoverageWriter implements CoverageWriter
         return $packageElement;
     }
 
+    /**
+     * @throws DOMException
+     */
     private function createClassElement(
         DOMDocument $dom,
         FileCoverage $fileCoverage,
@@ -276,6 +283,9 @@ final class CoberturaCoverageWriter implements CoverageWriter
         throw new LogicException("File path '$filePath' is not within source directory '$sourceDir', broken source detection?");
     }
 
+    /**
+     * @throws DOMException
+     */
     private function addLines(
         DOMDocument $dom,
         DOMElement $classElement,

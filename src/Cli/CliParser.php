@@ -134,7 +134,7 @@ final class CliParser
         // Check for --option=value syntax
         if (str_contains($optionName, '=')) {
             $parts = explode('=', $optionName, 2);
-            [$optionName, $optionValue] = $parts; // @phpstan-ignore offsetAccess.notFound (ensured by str_contains check)
+            [$optionName, $optionValue] = $parts;
 
         } elseif (isset($args[$i + 1])) {
             $nextArg = $args[$i + 1];
@@ -295,9 +295,9 @@ final class CliParser
         if ($providedCount < $requiredCount) {
             // Find which argument is missing
             $missingArgs = [];
-            foreach ($argumentDefinitions as $index => $arg) {
+            foreach ($argumentDefinitions as $index => $argumentDefinition) {
                 if (!isset($arguments[$index])) {
-                    $missingArgs[] = "<{$arg->name}>";
+                    $missingArgs[] = "<{$argumentDefinition->name}>";
                 }
             }
 

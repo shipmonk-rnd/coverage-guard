@@ -17,7 +17,7 @@
     },
     "require-dev": {
         "editorconfig-checker/editorconfig-checker": "10.7.0",
-        "phpstan/phpstan": "2.2.0",
+        "phpstan/phpstan": "2.3.7",
         "phpstan/phpstan-phpunit": "2.0.16",
         "phpstan/phpstan-strict-rules": "2.0.11",
         "phpunit/php-code-coverage": "^10.1 || ^11.0 || ^12.0 || ^13.0 || ^14.0",

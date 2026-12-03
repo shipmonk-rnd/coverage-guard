@@ -56,10 +56,10 @@ final class HelpRenderer
 
         if ($arguments !== []) {
             $printer->printLine('<bold>Arguments:</bold>');
-            foreach ($arguments as $arg) {
-                $argName = $arg->name;
+            foreach ($arguments as $argument) {
+                $argName = $argument->name;
                 $printer->printLine(self::INDENT . "<green>{$argName}</green>");
-                $printer->printLine(str_repeat(self::INDENT, 2) . $arg->description);
+                $printer->printLine(str_repeat(self::INDENT, 2) . $argument->description);
             }
             $printer->printLine('');
         }
